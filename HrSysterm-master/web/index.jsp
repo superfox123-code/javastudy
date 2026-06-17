@@ -1,0 +1,108 @@
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ page contentType="text/html;charset=UTF-8" %>
+<%
+    pageContext.setAttribute("App_Path", request.getContextPath()+"/");
+%>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- 上述3个meta标签*必须*放在最前面，任何其他内容都*必须*跟随其后！ -->
+    <title>宠物管理系统
+    </title>
+
+    <link rel="shortcut icon " type="images/x-icon" href="${App_Path}/static/favicon.ico">
+    <link rel="stylesheet" type="text/css" href="${App_Path}/static/css/base.css">
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="${App_Path}/static/bootstrap-3.37-dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="${App_Path}/static/css/sticky-footer-navbar.css">
+
+    <script src="${App_Path}/static/js/respond.min.js"></script>
+    <%--  使html5适用于IE浏览器--%>
+    <script src="${App_Path}/static/js/html5shiv.min.js"></script>
+</head>
+<body>
+<h1></h1>
+<!-- Fixed navbar -->
+<nav class="navbar navbar-default navbar-fixed-top">
+    <div class="container">
+        <div class="navbar-header">
+            <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar"
+                    aria-expanded="false" aria-controls="navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+            </button>
+            <a class="navbar-brand" href="#">宠物管理系统</a>
+        </div>
+        <div id="navbar" class="collapse navbar-collapse">
+            <ul class="nav navbar-nav">
+                <li class="active"><a href="${App_Path}">首页</a></li>
+                <li class="dropdown">
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true"
+                       aria-expanded="false">宠物管理 <span class="caret"></span></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="${App_Path}/list">查看宠物信息</a></li>
+                        <li><a href="${App_Path}/input">新增宠物信息</a></li>
+                    </ul>
+                </li>
+            </ul>
+            <c:if test="${sessionScope.user ne null}">
+                <span style="float: right;">${user} <span class="label label-success">在线</span> <button type="button"
+                                                                                                          class="btn btn-warning navbar-btn"
+                                                                                                          id="out_btn">登出</button></span>
+            </c:if>
+
+            <c:if test="${sessionScope.user eq null}">
+                <script type="text/javascript">
+                    window.location.href = "${App_Path}/loginInfo";
+                </script>
+                <%--        <span style="float: right;">未登录<span  class="label label-success" >离线</span> <button type="button" class="btn btn-default navbar-btn">登出</button></span>--%>
+            </c:if>
+        </div><!--/.nav-collapse -->
+
+    </div>
+</nav>
+
+<!-- Begin page content -->
+<div class="container">
+    <div class="page-header">
+        <h3>请选择操作</h3>
+    </div>
+    <a class="btn btn-lg btn-primary btn-block" href="${App_Path}/list"><span
+            class="glyphicon glyphicon-th-list"></span>查看宠物信息</a>
+    <a class="btn btn-lg btn-primary btn-block" href="${App_Path}/input"><span class="glyphicon glyphicon-save"></span>新增宠物信息</a>
+</div>
+
+<footer class="footer navbar-fixed-bottom">
+    <div class="container">
+        <p style="float: right;" class="text-muted">copyright©2024</p>
+    </div>
+</footer>
+
+
+<!-- jQuery (Bootstrap 的所有 JavaScript 插件都依赖 jQuery，所以必须放在前边) -->
+<script src="${App_Path}/static/js/jquery-3.6.0.min.js"></script>
+<!-- 加载 Bootstrap 的所有 JavaScript 插件。你也可以根据需要只加载单个插件。 -->
+<script src="${App_Path}/static/bootstrap-3.37-dist/js/bootstrap.min.js"></script>
+
+<script type="text/javascript">
+    /*退出登录*/
+    $("#out_btn").click(function () {
+        $.ajax({
+            url: "${App_Path}/loginout",
+            type: "GET",
+            success: function (result) {
+                if (result.code == 100) {
+                    window.location.href = "${App_Path}/loginInfo";
+                }
+            }
+        });
+    });
+</script>
+</body>
+
+</html>

@@ -1,0 +1,13 @@
+# Java 
+*.class 
+*.jar 
+*.war 
+*.ear 
+.idea/ 
+*.iml 
+target/ 
+out/ 
+.settings/ 
+.project 
+.classpath 
+.vscode/ 
